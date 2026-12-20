@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
     {
         // 1. الحسابات الثابتة للتجربة والاختبار
         $librarian = User::firstOrCreate(
-            ['phone' => '0911111111'],
+            ['phone' => '+963911111111'],
             [
                 'name' => 'أمين المكتبة',
                 'phone_verified_at' => now(),
@@ -42,7 +42,7 @@ class DatabaseSeeder extends Seeder
         );
 
         $demoBorrower = User::firstOrCreate(
-            ['phone' => '0922222222'],
+            ['phone' => '+963922222222'],
             [
                 'name' => 'أحمد المستعير',
                 'phone_verified_at' => now(),

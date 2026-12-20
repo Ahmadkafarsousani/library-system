@@ -17,7 +17,7 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
-            'phone' => fake()->unique()->numerify('09########'),
+            'phone' =>'+963'.fake()->unique()->numerify('09########'),
             'phone_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'role' => UserRole::Borrower,
