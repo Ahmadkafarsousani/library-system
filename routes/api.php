@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -8,8 +10,6 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | Public Authentication Routes
 |--------------------------------------------------------------------------
-|
-|
 */
 Route::prefix('auth')->group(function (): void {
     // OTP generation & resend
@@ -45,15 +45,33 @@ Route::middleware('auth:sanctum')->group(function (): void {
     |----------------------------------------------------------------------
     */
     Route::middleware('role:librarian')->prefix('admin')->group(function (): void {
-        // Book & member management endpoints will go here
+        Route::prefix('books')->group(function (): void {
+            Route::post('/', [BookController::class, 'store']);
+            Route::match(['put', 'patch'], '/{book}', [BookController::class, 'update']);
+            Route::delete('/{book}', [BookController::class, 'destroy']);
+            Route::post('/{id}/restore', [BookController::class, 'restore']);
+        });
+
+        Route::prefix('categories')->group(function (): void {
+            Route::post('/', [CategoryController::class, 'store']);
+            Route::match(['put', 'patch'], '/{category}', [CategoryController::class, 'update']);
+            Route::delete('/{category}', [CategoryController::class, 'destroy']);
+            });
     });
 
     /*
     |----------------------------------------------------------------------
-    | Shared Authenticated Routes (Librarian & Member)
+    | Shared Authenticated Routes (Librarian & Borrower)
     |----------------------------------------------------------------------
     */
-    Route::middleware('role:librarian,member')->group(function (): void {
-        // Shared library endpoints (e.g., browsing books, borrowing) will go here
+    Route::middleware('role:librarian,borrower')->group(function (): void {
+        Route::prefix('books')->group(function (): void {
+            Route::get('/', [BookController::class, 'index']);
+            Route::get('/{book}', [BookController::class, 'show']);
+        });
+
+        Route::prefix('categories')->group(function (): void {
+            Route::get('/', [CategoryController::class, 'index']);
+           });
     });
 });

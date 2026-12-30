@@ -21,7 +21,7 @@ class RoleMiddleware
                 'message'=>'Entry not permitted.'
             ],401);
         }
-        if(! in_array($user->role, $roles, true)){
+        if(! in_array($user->role->value, $roles, true)){
             return response()->json([
                 'message'=>'You do not have permission to access this resource.'
             ],403);

@@ -1,5 +1,3 @@
-
-
 <?php
 //check error!!!
 use Illuminate\Database\Migrations\Migration;

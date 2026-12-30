@@ -1,6 +1,3 @@
-
-
-
 <?php
 //check here!!!!
 use Illuminate\Database\Migrations\Migration;

@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
@@ -36,10 +35,7 @@ class User extends Authenticatable
         ];
     }
 
-    protected function freeQuantity(): Attribute
-    {
-        return Attribute::get(fn () => $this->available_quantity - $this->reserved_quantity);
-    }
+
     public function profile(): HasOne
     {
         return $this->hasOne(Profile::class);
