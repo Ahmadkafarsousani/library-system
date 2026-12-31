@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -56,7 +57,26 @@ Route::middleware('auth:sanctum')->group(function (): void {
             Route::post('/', [CategoryController::class, 'store']);
             Route::match(['put', 'patch'], '/{category}', [CategoryController::class, 'update']);
             Route::delete('/{category}', [CategoryController::class, 'destroy']);
-            });
+        });
+
+        Route::prefix('orders')->group(function (): void {
+            Route::get('/', [OrderController::class, 'adminIndex']);
+            Route::get('/{order}', [OrderController::class, 'adminShow']);
+            Route::patch('/{order}/status', [OrderController::class, 'updateStatus']);
+            Route::patch('/{order}/payment', [OrderController::class, 'updatePayment']);
+        });
+    });
+
+    /*
+    |----------------------------------------------------------------------
+    | Borrower Only Routes
+    |----------------------------------------------------------------------
+    */
+    Route::middleware('role:borrower')->prefix('orders')->group(function (): void {
+        Route::get('/', [OrderController::class, 'index']);
+        Route::post('/', [OrderController::class, 'store']);
+        Route::get('/{order}', [OrderController::class, 'show']);
+        Route::patch('/{order}/cancel', [OrderController::class, 'cancel']);
     });
 
     /*
@@ -72,6 +92,6 @@ Route::middleware('auth:sanctum')->group(function (): void {
 
         Route::prefix('categories')->group(function (): void {
             Route::get('/', [CategoryController::class, 'index']);
-           });
+        });
     });
 });
