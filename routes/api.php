@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\OrderController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -72,11 +73,19 @@ Route::middleware('auth:sanctum')->group(function (): void {
     | Borrower Only Routes
     |----------------------------------------------------------------------
     */
-    Route::middleware('role:borrower')->prefix('orders')->group(function (): void {
-        Route::get('/', [OrderController::class, 'index']);
-        Route::post('/', [OrderController::class, 'store']);
-        Route::get('/{order}', [OrderController::class, 'show']);
-        Route::patch('/{order}/cancel', [OrderController::class, 'cancel']);
+    Route::middleware('role:borrower')->group(function (): void {
+        Route::prefix('orders')->group(function (): void {
+            Route::get('/', [OrderController::class, 'index']);
+            Route::post('/', [OrderController::class, 'store']);
+            Route::get('/{order}', [OrderController::class, 'show']);
+            Route::patch('/{order}/cancel', [OrderController::class, 'cancel']);
+        });
+
+        Route::prefix('favorites')->group(function (): void {
+            Route::get('/', [FavoriteController::class, 'index']);
+            Route::post('/{book}', [FavoriteController::class, 'store']);
+            Route::delete('/{book}', [FavoriteController::class, 'destroy']);
+        });
     });
 
     /*
