@@ -20,7 +20,7 @@ class FavoriteController  extends Controller{
 
     public function store(Request $request,book $book){
         $request->user()
-            ->favorite($book)
+            ->favorites($book)
             ->syncWithoutDetaching([$book->id]);
         return response()->json([
             'message' => 'Book added to favorites.',
@@ -30,7 +30,7 @@ class FavoriteController  extends Controller{
 
     public function destroy(Request $request,book $book){
         $request->user()
-            ->favorite()
+            ->favorites()
             ->detach($book);
         return response()->json([
             'message' => 'Book removed from favorites.',

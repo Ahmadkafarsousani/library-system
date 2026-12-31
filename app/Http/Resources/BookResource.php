@@ -45,6 +45,17 @@ class BookResource extends JsonResource
             $payload['available_quantity'] = $availableQuantity;
             $payload['reserved_quantity'] = $reservedQuantity;
             $payload['deleted_at'] = $this->deleted_at;
+        } elseif ($user) {
+            if (! $request->attributes->has('favorite_book_ids')) {
+                $favoriteIds = $user->favorites()
+                    ->pluck('books.id')
+                    ->all();
+
+                $request->attributes->set('favorite_book_ids', array_flip($favoriteIds));
+            }
+
+            $favoriteMap = $request->attributes->get('favorite_book_ids', []);
+            $payload['is_favorite'] = isset($favoriteMap[$this->id]);
         }
 
         return $payload;
